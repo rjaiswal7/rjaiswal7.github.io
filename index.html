@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Name · Friendly Neighborhood Student Dev</title>
+<title>My Name · Friendly Neighborhood Student Dev</title>
 <meta name="description" content="Student developer building web apps and learning systems, machine learning and deep learning.">
 <meta name="theme-color" content="#0a0f2e">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕸️</text></svg>">
@@ -43,7 +43,7 @@ html[data-theme="matrix"]{--overlay:repeating-linear-gradient(0deg,rgba(0,255,10
   --h1case:none;--h1ls:.02em;--h1size:clamp(2.2rem,8vw,5.6rem);--bsize:1.05rem;--sfx:'Share Tech Mono',monospace;--body:'Share Tech Mono',monospace}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;color-scheme:dark}
-body{background:var(--navy);color:var(--paper);font:500 var(--bsize)/1.65 var(--body);overflow-x:hidden;position:relative}
+body{background:var(--navy);color:var(--paper);font:500 var(--bsize)/1.65 var(--body);overflow-x:clip;position:relative}
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:radial-gradient(circle,var(--dots) 1.6px,transparent 2.2px) 0 0/var(--dotsize) var(--dotsize);
   -webkit-mask-image:linear-gradient(115deg,#000 0%,transparent 45%,transparent 70%,#000 100%);mask-image:linear-gradient(115deg,#000 0%,transparent 45%,transparent 70%,#000 100%)}
@@ -58,11 +58,11 @@ a{color:inherit;text-decoration:none}
 @keyframes pop{0%{transform:translate(-50%,-50%) scale(.2) rotate(-20deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.25) rotate(-8deg);opacity:1}100%{transform:translate(-50%,-90%) scale(1) rotate(-8deg);opacity:0}}
 
 nav{position:sticky;top:0;z-index:10;background:var(--navbg);color:var(--navink);border-bottom:4px solid var(--ink)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:.75rem;height:60px}
 .logo{font:400 1.7rem var(--sfx);letter-spacing:.06em;color:var(--navink);text-shadow:2px 2px 0 var(--ink)}
-nav ul{display:flex;gap:1.4rem;list-style:none;padding:0;font:400 1.25rem var(--sfx);letter-spacing:.05em}
-nav ul a{text-shadow:2px 2px 0 var(--ink)}
-nav ul a:hover{color:var(--yellow)}
+#navlinks{display:flex;gap:1.4rem;list-style:none;padding:0;font:400 1.25rem var(--sfx);letter-spacing:.05em}
+#navlinks a{text-shadow:2px 2px 0 var(--ink)}
+#navlinks a:hover{color:var(--yellow)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 1.4rem}
 
 .hero{padding:4.5rem 0 3rem;display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center}
@@ -81,6 +81,7 @@ h1{font:400 var(--h1size)/.9 var(--sfx);letter-spacing:var(--h1ls);margin:1.3rem
 .burst text{font:400 54px var(--sfx);letter-spacing:2px}
 
 section{padding:3.5rem 0}
+section[id]{scroll-margin-top:76px}
 h2{font:400 clamp(2rem,5vw,3.2rem)/1 var(--sfx);letter-spacing:.04em;margin-bottom:1.6rem;text-shadow:var(--h2sh);-webkit-text-stroke:var(--st2) var(--ink);paint-order:stroke fill}
 .panel{background:var(--panel);border:var(--bw) solid var(--paper);border-radius:var(--r);box-shadow:8px 8px 0 var(--red);padding:1.8rem;position:relative}
 .panel.alt{box-shadow:-8px 8px 0 var(--blue)}
@@ -92,7 +93,7 @@ h2{font:400 clamp(2rem,5vw,3.2rem)/1 var(--sfx);letter-spacing:.04em;margin-bott
 .tile strong{display:block;font:400 1.6rem var(--sfx);letter-spacing:.04em}
 .tile span{font-weight:700;font-size:.9rem}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1.8rem}
 .card{display:block;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:var(--r);padding:1.4rem;box-shadow:7px 7px 0 var(--blue);position:relative;transition:transform .15s}
 .card:nth-child(even){box-shadow:7px 7px 0 var(--red)}
 .card h3{font:400 1.8rem var(--sfx);letter-spacing:.04em;margin-bottom:.4rem}
@@ -105,7 +106,7 @@ a.card:hover{transform:translate(-3px,-3px) rotate(-.6deg);animation:tingle .35s
 .tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;padding:0}
 .tags li{list-style:none;font-weight:900;font-size:.8rem;padding:.1rem .7rem;border:2px solid currentColor;transform:skew(-8deg)}
 .sub{font:400 1.6rem var(--sfx);letter-spacing:.05em;margin:3rem 0 1rem;color:var(--yellow);text-shadow:2px 2px 0 var(--ink)}
-.archive{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;padding:0;list-style:none}
+.archive{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:1rem;padding:0;list-style:none}
 .archive a{display:block;padding:.9rem 1rem;border:3px dashed var(--dim);border-radius:var(--r);background:var(--panel);transition:.15s}
 .archive a:hover{border-color:var(--yellow);border-style:solid;transform:rotate(-1deg)}
 .archive b{display:block;font:400 1.35rem var(--sfx);letter-spacing:.05em}
@@ -118,28 +119,31 @@ a.card:hover{transform:translate(-3px,-3px) rotate(-.6deg);animation:tingle .35s
 .contact .panel{padding:2.6rem 1.4rem}
 .contact p{color:var(--dim);margin:-.4rem auto 1.6rem;max-width:42ch}
 .contact .cta{justify-content:center}
-footer{padding:2rem 0;text-align:center;color:var(--dim);font-size:.88rem;border-top:4px solid var(--ink);background:rgba(5,7,15,.6)}
+footer{padding:2rem 1rem;text-align:center;color:var(--dim);font-size:.88rem;border-top:4px solid var(--ink);background:rgba(5,7,15,.6)}
 #amb{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;background:var(--overlay)}
 html[data-theme="ironman"],html[data-theme="matrix"]{cursor:crosshair}
 .wipe{position:fixed;top:0;bottom:0;left:-15%;right:-15%;z-index:100;pointer-events:none}
 .tip{padding:.4rem .7rem;font-size:.8rem;color:var(--dim)}
+.card,.tile,.panel{min-width:0;overflow-wrap:break-word}
 .card,.tile{will-change:transform}
 #name.in{animation:nameIn .45s ease-out}
 @keyframes nameIn{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .b-ring{display:none}
 html:not([data-theme="spider"]) .b-star{display:none}
 html:not([data-theme="spider"]) .b-ring{display:inline}
-.themewrap{position:relative}
-.themebtn{font:400 1.1rem var(--sfx);letter-spacing:.05em;padding:.3rem .9rem;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:var(--r);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
-.themebtn:hover{transform:translate(-1px,-1px)}
-#themeMenu{position:absolute;right:0;top:calc(100% + 10px);min-width:220px;margin:0;padding:.4rem;list-style:none;background:var(--panel);backdrop-filter:blur(10px);border:var(--bw) solid var(--paper);border-radius:var(--r);box-shadow:6px 6px 0 var(--red);z-index:20;color:var(--paper);text-shadow:none}
+.nav-actions{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+.themewrap{position:relative;flex-shrink:0}
+.themebtn,.menubtn{font:400 1.1rem var(--sfx);letter-spacing:.05em;padding:.3rem .9rem;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:var(--r);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.themebtn:hover,.menubtn:hover{transform:translate(-1px,-1px)}
+.menubtn{display:none}
+#themeMenu{position:absolute;right:0;top:calc(100% + 10px);min-width:220px;max-width:calc(100vw - 2rem);max-height:calc(100dvh - 80px);overflow-y:auto;margin:0;padding:.4rem;list-style:none;background:var(--panel);backdrop-filter:blur(10px);border:var(--bw) solid var(--paper);border-radius:var(--r);box-shadow:6px 6px 0 var(--red);z-index:20;color:var(--paper);text-shadow:none}
 #themeMenu[hidden]{display:none}
 .themeopt{width:100%;display:flex;align-items:center;gap:.7rem;background:none;border:0;color:var(--paper);font:500 1rem var(--body);padding:.5rem .7rem;cursor:pointer;text-align:left;border-radius:var(--r)}
 .themeopt:hover,.themeopt[aria-checked=true]{background:rgba(255,255,255,.14)}
 .sw{display:inline-flex;border:2px solid var(--ink);flex:none}
 .sw i{width:12px;height:16px;display:block}
-@media(max-width:780px){.hero,.about{grid-template-columns:1fr}.burst{max-width:220px}nav ul{gap:.9rem;font-size:1.05rem}nav ul li:first-child{display:none}.stamp{position:static;display:inline-block;margin-bottom:.8rem}}
+@media(max-width:780px){.wrap{padding:0 1rem}.hero{grid-template-columns:1fr;padding:2.5rem 0 2rem;gap:1.5rem}.about{grid-template-columns:1fr;gap:1.4rem}.burst{max-width:200px}section{padding:2.2rem 0}.panel{padding:1.25rem;box-shadow:5px 5px 0 var(--red)}.panel.alt{box-shadow:-5px 5px 0 var(--blue)}.contact .panel{padding:1.8rem 1.15rem}.grid{gap:1.25rem}.card{padding:1.15rem;box-shadow:5px 5px 0 var(--blue)}.card:nth-child(even){box-shadow:5px 5px 0 var(--red)}.card.feature{box-shadow:5px 5px 0 var(--yellow)}.chips{gap:.6rem}.chips span{font-size:1.1rem;padding:.18rem .8rem}.btn{font-size:1.15rem;padding:.5rem 1.1rem}.menubtn{display:inline-block}#navlinks{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:.2rem;background:var(--navbg);border-bottom:4px solid var(--ink);padding:.6rem 1rem .9rem;z-index:15;box-shadow:0 8px 20px rgba(0,0,0,.45)}#navlinks.open{display:flex}#navlinks a{display:block;padding:.4rem .2rem}#themeMenu{min-width:200px}.themeopt{padding:.6rem .75rem}.stamp{position:static;display:inline-block;margin-bottom:.8rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -152,7 +156,10 @@ html:not([data-theme="spider"]) .b-ring{display:inline}
 <nav><div class="wrap">
   <a class="logo" id="logo" href="#top"></a>
   <ul id="navlinks"></ul>
-  <div class="themewrap"><button class="themebtn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu">Theme</button><ul id="themeMenu" hidden></ul></div>
+  <div class="nav-actions">
+    <div class="themewrap"><button class="themebtn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu">Theme</button><ul id="themeMenu" hidden></ul></div>
+    <button class="menubtn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navlinks" aria-label="Menu">Menu</button>
+  </div>
 </div></nav>
 
 <main id="top" class="wrap">
@@ -182,6 +189,7 @@ html:not([data-theme="spider"]) .b-ring{display:inline}
 <footer id="footer"></footer>
 
 <script>
+
 /* =====================================================================
    My details. Leave a field empty ("" or []) to hide it.
    ===================================================================== */
@@ -245,7 +253,6 @@ const PROFILE = {
    trail (cursor trail): sparkle | ember | glow | digit      reticle: true adds a targeting cursor
    corner: web | arcs | rays | grid
    ===================================================================== */
-   //rjaiswal.github.io/?theme=hp
 const THEMES = {
   spider:  { name: "Spider-Verse", sw: ["#ee2233", "#2447e8"], color: "#0a0f2e", fx: "web", corner: "web", amb: "spider",
     tagline: "Your friendly neighborhood student developer", hint: "Tip: click anywhere to shoot a web.", burst: "THWIP!", hero: "Swing to my work",
@@ -261,7 +268,7 @@ const THEMES = {
     words: ["BLAST!", "ZAP!", "PEW!"] },
   got:     { name: "Thrones", sw: ["#9c1c14", "#51708a"], color: "#0b0e13", fx: "embers", corner: "rays", amb: "snow", trail: "ember",
     tagline: "Student developer of the realm", hint: "Tip: click anywhere to light a flame.", burst: "ONWARD", hero: "Enter the realm",
-    about: "The maester's tale", projects: "Campaigns", archive: "The old tomes: small projects I made to learn", stack: "Armory", learning: "Squire in training", contact: "Send a raven",
+    about: "The maester's tale", projects: "Campaigns", archive: "The ol#aboutd tomes: small projects I made to learn", stack: "Armory", learning: "Squire in training", contact: "Send a raven",
     words: ["FIRE!", "WINTER!", "ONWARD!"] },
   batman:  { name: "Dark Knight", sw: ["#ffd400", "#2b2f3a"], color: "#08090c", fx: "signal", corner: "rays", amb: "rain",
     tagline: "Student developer on the night shift", hint: "Tip: click anywhere to light the signal.", burst: "NIGHT", hero: "Enter the shadows",
@@ -628,7 +635,7 @@ document.addEventListener("keydown", e => {
     switchTheme(keys[(keys.indexOf(cur) + 1) % keys.length]);
 });
 addEventListener("pointerdown", e => {
-  if (reduce || e.target.closest(".themewrap")) return;
+  if (reduce || e.target.closest("nav")) return;
   const T = THEMES[cur];
   items.push({ type: T.fx, x: e.clientX, y: e.clientY, sx: e.clientX < W / 2 ? W * .18 : W * .82, sy: H + 10, seed: Math.random(), t0: performance.now(),
     c: { y: cssVar("--yellow"), p: cssVar("--paper"), r: cssVar("--red"), b: cssVar("--blue"), i: cssVar("--ink") } });
@@ -639,8 +646,9 @@ addEventListener("pointerdown", e => {
 });
 
 /* ---------- theme switcher ---------- */
-const menu = $("themeMenu"), btn = $("themeBtn");
-function setMenu(open){ menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); }
+const menu = $("themeMenu"), btn = $("themeBtn"), navlinks = $("navlinks"), menuBtn = $("menuBtn");
+function setNav(open){ navlinks.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", String(open)); }
+function setMenu(open){ if (open) setNav(false); menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); }
 function applyTheme(k){
   cur = k; document.documentElement.dataset.theme = k;
   try { localStorage.setItem("profile-theme", k); } catch (e) {}
@@ -661,8 +669,10 @@ keys.forEach(k => {
 menu.appendChild(el("li", "tip", "Tip: press T to cycle themes"));
 if (keys.length < 2) $("themeBtn").parentElement.hidden = true;
 btn.addEventListener("click", () => setMenu(menu.hidden));
-document.addEventListener("click", e => { if (!e.target.closest(".themewrap")) setMenu(false); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+menuBtn.addEventListener("click", () => { const open = !navlinks.classList.contains("open"); if (open) setMenu(false); setNav(open); });
+navlinks.addEventListener("click", e => { if (e.target.closest("a")) setNav(false); });
+document.addEventListener("click", e => { if (!e.target.closest(".themewrap")) setMenu(false); if (!e.target.closest("nav")) setNav(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { setMenu(false); setNav(false); } });
 applyTheme(cur); started = true;
 if (!reduce) requestAnimationFrame(tick);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBurst);
